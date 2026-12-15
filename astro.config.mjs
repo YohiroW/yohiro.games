@@ -71,6 +71,11 @@ export default defineConfig({
 
 	base: "/",
 	trailingSlash: "always",
+	// Astro dev serves files in public by exact path. Production hosts serve the directory index.
+	redirects:
+		process.env.NODE_ENV === "development"
+			? { "/dotfield/": "/dotfield/index.html" }
+			: {},
 
 	// 字体配置 - 只加载实际使用的字体，跳过未引用的以加快构建
 	fonts: (() => {
